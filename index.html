@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Setup - Launch in 37 Minutes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0a0a;
+            --accent: #dc2626;
+            --accent-hover: #b91c1c;
+            --text: #1a1a1a;
+            --text-secondary: #525252;
+            --text-muted: #737373;
+            --bg: #ffffff;
+            --bg-secondary: #fafafa;
+            --border: #e5e5e5;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: var(--primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+        
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 80px);
+            font-weight: 900;
+            line-height: 1.05;
+            color: #ffffff;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+        }
+        
+        .hero-mechanism {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+            margin-bottom: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-outcome {
+            font-size: clamp(20px, 3vw, 28px);
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 32px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-proof {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(220, 38, 38, 0.5);
+        }
+        
+        .hero-reassurance {
+            margin-top: 24px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* SECTIONS */
+        .section {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-dark {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        
+        .section-dark .section-label {
+            color: #ef4444;
+        }
+        
+        h2 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .section-dark .section-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* TIMELINE */
+        .timeline {
+            display: grid;
+            gap: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 32px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-time {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ef4444;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .timeline-content h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        
+        .timeline-content p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+        
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature-card {
+            padding: 40px;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* OBJECTIONS */
+        .objections-grid {
+            display: grid;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .objection-item {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .objection-header {
+            padding: 24px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        
+        .objection-header::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .objection-content {
+            padding: 0 32px 24px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: var(--bg);
+            border-radius: 24px;
+            padding: 48px;
+            border: 2px solid var(--border);
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .pricing-name {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        
+        .pricing-card.featured .pricing-name {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .pricing-price {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .pricing-price span {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        .pricing-card.featured .pricing-price span {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .pricing-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+        
+        .pricing-card.featured .pricing-description {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+        
+        .pricing-features li {
+            padding: 12px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .pricing-card.featured .pricing-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .pricing-card.featured .pricing-features li::before {
+            color: #ef4444;
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--text);
+            background: var(--text);
+            color: #ffffff;
+        }
+        
+        /* GUARANTEE */
+        .guarantee-box {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .guarantee-icon {
+            width: 80px;
+            height: 80px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 40px;
+        }
+        
+        .guarantee-box h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #14532d;
+        }
+        
+        .guarantee-box p {
+            font-size: 18px;
+            color: #166534;
+            line-height: 1.6;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 60px 24px;
+            text-align: center;
+        }
+        
+        .footer p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 60px 20px;
+            }
+            
+            .section {
+                padding: 80px 20px;
+            }
+            
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Now accepting founding members</div>
+            <h1>You're Already Too Slow.</h1>
+            <p class="hero-mechanism">An OpenClaw agent built this entire offer in 37 minutes.</p>
+            <p class="hero-outcome">Now you can launch faster than 90% of creators.</p>
+            <p class="hero-proof">Built. Deployed. Driving traffic. While you were reading this.</p>
+            <a href="#pricing" class="btn btn-primary">Get The Setup System</a>
+            <p class="hero-reassurance">7-day guarantee • No long-term contract • Cancel anytime</p>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section-dark">
+        <div class="section">
+            <div class="section-header">
+                <p class="section-label">The Process</p>
+                <h2>The 37-Minute Breakdown</h2>
+                <p class="section-subtitle">This isn't theory. This is engineered execution.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">Min 0–5</div>
+                    <div class="timeline-content">
+                        <h4>Research & Validation</h4>
+                        <p>OpenClaw scans your market, identifies the winning angle, and validates demand before you write a word.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Min 5–15</div>
+                    <div class="timeline-content">
+                        <h4>Copy Generation</h4>
+                        <p>Sales page, email sequence, ad creative—all written in your voice, optimized for conversion.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Min 15–25</div>
+                    <div class="timeline-content">
+                        <h4>Asset Building</h4>
+                        <p>Landing pages, forms, automations—connected and configured automatically.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Min 25–30</div>
+                    <div class="timeline-content">
+                        <h4>Payment Integration</h4>
+                        <p>Stripe, PayPal, or your processor of choice—live and tested.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Min 30–37</div>
+                    <div class="timeline-content">
+                        <h4>Deploy & Traffic</h4>
+                        <p>Live on your domain. Traffic systems activated. Ready to convert.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSFORMATION -->
+    <section class="section">
+        <div class="section-header">
+            <p class="section-label">The Shift</p>
+            <h2>Become Quietly Dangerous</h2>
+            <p class="section-subtitle">This isn't about having ideas. Everyone has ideas. This is about becoming the person who ships them.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Speed as Strategy</h3>
+                <p>While others debate whether their idea is good enough, you've already tested it. While they're optimizing, you're on to the next.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Assets That Work</h3>
+                <p>Imagine waking up to Stripe notifications. Not because you worked until 2 AM. Because you built something that works while you sleep.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Competitive Edge</h3>
+                <p>Your competitor announces they're "exploring" a service. By Thursday they're in planning meetings. You launched Tuesday. You have 12 customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBJECTIONS -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="section-header">
+            <p class="section-label">Questions</p>
+            <h2>Every Objection—Handled</h2>
+        </div>
+        <div class="objections-grid">
+            <div class="objection-item">
+                <div class="objection-header">I don't have time to learn another system</div>
+                <div class="objection-content">Self-Setup includes 2-hour training. Most clients are operational the same day. Platinum requires zero learning—we operate it for you.</div>
+            </div>
+            <div class="objection-item">
+                <div class="objection-header">I've bought courses before that didn't work</div>
+                <div class="objection-content">This isn't a course. It's not information. It's execution. The difference between buying a hammer and hiring a carpenter.</div>
+            </div>
+            <div class="objection-item">
+                <div class="objection-header">I'm not technical enough</div>
+                <div class="objection-content">If you can send an email, you can use OpenClaw. The interface is conversational. You describe what you want. It happens.</div>
+            </div>
+            <div class="objection-item">
+                <div class="objection-header">AI is overhyped</div>
+                <div class="objection-content">You're right. Most AI tools are gimmicks. OpenClaw removes execution friction—it doesn't replace your thinking. You decide. We execute.</div>
+            </div>
+            <div class="objection-item">
+                <div class="objection-header">What if I don't have an audience?</div>
+                <div class="objection-content">OpenClaw includes traffic systems. Cold outreach sequences. Partnership frameworks. We don't just build assets—we build the systems that drive buyers.</div>
+            </div>
+            <div class="objection-item">
+                <div class="objection-header">This seems expensive</div>
+                <div class="objection-content">Calculate your last three months: software, contractors, your time on tasks that don't need you. Most clients spend 3-5x more on inefficiency.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section class="section">
+        <div class="guarantee-box">
+            <div class="guarantee-icon">✓</div>
+            <h3>7-Day Money-Back Guarantee</h3>
+            <p>Try OpenClaw for 7 days. If you don't launch at least one offer in your first week, or if the system doesn't save you at least 5 hours in your first month, we'll refund every penny. No questions. No hoops.</p>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing" style="background: var(--bg-secondary);">
+        <div class="section-header">
+            <p class="section-label">Investment</p>
+            <h2>Choose Your Path</h2>
+            <p class="section-subtitle">Limited to 20 founding members. Price increases after.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <p class="pricing-name">Self-Setup</p>
+                <div class="pricing-price">$199<span>/month</span></div>
+                <p class="pricing-description">You operate the system</p>
+                <ul class="pricing-features">
+                    <li>Complete OpenClaw installation</li>
+                    <li>Your own AI agent instance</li>
+                    <li>5 custom skills included</li>
+                    <li>Full tool integrations</li>
+                    <li>2-hour training session</li>
+                    <li>Monthly strategy call</li>
+                </ul>
+                <button class="btn btn-outline btn-block">Get Started</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Popular</div>
+                <p class="pricing-name">Platinum Service</p>
+                <div class="pricing-price">$2,499</div>
+                <p class="pricing-description">We become your AI ops team</p>
+                <ul class="pricing-features">
+                    <li>Everything in Self-Setup</li>
+                    <li>Fully managed by our team</li>
+                    <li>Unlimited skill builds</li>
+                    <li>Weekly offer launches</li>
+                    <li>Same-day priority support</li>
+                    <li>Quarterly strategy sessions</li>
+                </ul>
+                <button class="btn btn-primary btn-block">Claim Your Spot</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Inbox Optin. All rights reserved. 7-day money-back guarantee.</p>
+    </footer>
+</body>
+</html>
